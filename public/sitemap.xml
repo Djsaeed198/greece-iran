@@ -42,4 +42,26 @@
   <url><loc>https://greece-iran.ir/tools/cost/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://greece-iran.ir/tools/permit-reminder/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://greece-iran.ir/tools/wizard/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://greece-iran.ir/greece/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/best-cities/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/cost-of-living-job-market/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/everyday-life-culture/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/golden-visa-rules/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/greece-education-system/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/greece-iran-media-perception/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/greece-today-economy-culture-tourism/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/greek-islands-travel-guide/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/healthcare-system/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/history-of-greece/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/housing-rent-buy/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/immigration-guide/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/iran-greece-historical-relations/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/iran-greece-trade-opportunities/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/iranians-in-greece/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/persian-greek-literature-myths/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/pros-cons-living/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/student-life-greece/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/study-permit-transition/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://greece-iran.ir/articles/work-foreigners/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
