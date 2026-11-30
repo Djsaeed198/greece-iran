@@ -1,0 +1,11 @@
+{
+  "name": "یونان‌نشین — راهنمای زندگی در یونان",
+  "short_name": "یونان‌نشین",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1b5e7b",
+  "icons": [{ "src": "/assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
