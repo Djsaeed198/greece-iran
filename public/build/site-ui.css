@@ -1,0 +1,289 @@
+/* ============================================================
+   Greece-Iran · UI effects layer
+   Loaded after the app stylesheet / pages.css on every page.
+   Only transform/opacity animations, reduced-motion safe.
+   ============================================================ */
+
+:root{
+  --ui-ease:cubic-bezier(.22,.61,.36,1);
+  --ui-ease-out:cubic-bezier(.16,1,.3,1);
+  --ui-glow:#1b5e7b;
+}
+
+::selection{background:#1b5e7b;color:#fff}
+
+/* ---------- page enter ---------- */
+html.ui-js body{animation:ui-page-in .28s ease-out both}
+@keyframes ui-page-in{from{opacity:0}to{opacity:1}}
+
+/* ---------- scroll reveal ---------- */
+html.ui-js .ui-reveal{
+  opacity:0;
+  transform:translateY(9px);
+  transition:opacity .38s ease-out,transform .38s ease-out;
+  transition-delay:calc(var(--ui-i,0) * 35ms);
+}
+html.ui-js .ui-reveal.ui-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html.ui-js .ui-reveal{opacity:1!important;transform:none!important;transition:none!important}
+  html.ui-js body{animation:none!important}
+}
+
+/* ---------- header ---------- */
+header.site, .header{transition:box-shadow .25s ease,background .25s ease,transform .3s ease}
+header.site::after,.header::after{
+  content:"";position:absolute;inset-inline:0;inset-block-end:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--sand),#2f8fae,transparent);
+  opacity:0;transition:opacity .3s ease;pointer-events:none;
+}
+header.site.is-stuck::after,.header.is-stuck::after{opacity:1}
+header.site.is-stuck,.header.is-stuck{box-shadow:0 10px 30px -18px #0e3a4c66}
+@keyframes ui-sheen{to{background-position:-200% 0}}
+header.site{position:sticky}
+header.site::after{position:absolute}
+
+/* ---------- hero ---------- */
+.hero{isolation:isolate}
+.hero::before{
+  content:"";position:absolute;inset:-25% -10%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(closest-side,rgba(217,197,160,.22),transparent) 18% 22%/38% 52% no-repeat,
+    radial-gradient(closest-side,rgba(81,182,214,.24),transparent) 82% 68%/42% 58% no-repeat,
+    radial-gradient(closest-side,rgba(255,255,255,.10),transparent) 55% 5%/30% 40% no-repeat;
+}
+.hero__inner{z-index:1}
+.hero__eyebrow{backdrop-filter:blur(6px)}
+.hero__eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--sand);
+}
+html.ui-js .hero h1{animation:ui-rise .4s ease-out .03s both}
+html.ui-js .hero__eyebrow{animation:ui-rise .4s ease-out both}
+html.ui-js .hero__lead{animation:ui-rise .4s ease-out .08s both}
+html.ui-js .hero__actions{animation:ui-rise .4s ease-out .13s both}
+html.ui-js .hero__note{animation:ui-rise .4s ease-out .18s both}
+html.ui-js .hero__panel{animation:ui-rise .45s ease-out .1s both}
+html.ui-js .hero .stats .stat{animation:ui-rise .35s ease-out both}
+.hero .stats .stat:nth-child(1){animation-delay:.15s}
+.hero .stats .stat:nth-child(2){animation-delay:.19s}
+.hero .stats .stat:nth-child(3){animation-delay:.23s}
+.hero .stats .stat:nth-child(4){animation-delay:.27s}
+@keyframes ui-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero__panel{
+  transition:transform .5s var(--ui-ease-out),box-shadow .5s ease,border-color .3s;
+}
+.hero__panel:hover{
+  transform:translateY(-2px);
+  box-shadow:0 24px 50px -30px #000;
+  border-color:rgba(255,255,255,.4);
+}
+.hero__list li{transition:padding-inline-start .25s ease}
+.hero__list li:hover{padding-inline-start:4px}
+
+/* hero image on article pages */
+.hero-img{
+  box-shadow:0 24px 60px -40px #0e3a4c99;
+  animation:ui-img-in .45s ease-out both;
+}
+@keyframes ui-img-in{from{opacity:0}to{opacity:1}}
+
+/* ---------- sections / headings ---------- */
+.eyebrow{transition:transform .3s var(--ui-ease),background .3s}
+.eyebrow:hover{transform:translateY(-1px)}
+.section-title, .section__head h2, .prose h2{position:relative}
+.section-title::after,.prose h2::after{
+  content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:8px;
+  background:linear-gradient(90deg,var(--sand),var(--aegean-soft));
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .6s var(--ui-ease-out) .1s;
+}
+.section-title.ui-in::after,.prose h2.ui-in::after{transform:scaleX(1)}
+
+/* ---------- cards ---------- */
+.card,.post,.tile,.city,.event,.case,.post-card,.stat-card,.tool{
+  transition:transform .3s var(--ui-ease-out),box-shadow .3s ease,border-color .3s ease,background .3s;
+}
+.card:hover,.post:hover,.tile:hover,.city:hover,.event:hover,.case:hover,.post-card:hover,.stat-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 18px 38px -30px #0e3a4c66;
+  border-color:#c3d7e1;
+}
+.card__icon{transition:transform .45s var(--ui-ease-out),background .3s,color .3s}
+.card:hover .card__icon{transform:translateY(-1px) rotate(-4deg) scale(1.03);background:var(--aegean);color:#fff}
+.card__media,.post img{transition:transform .6s var(--ui-ease-out),filter .4s}
+.card:hover .card__media,.post:hover img{transform:scale(1.02)}
+.post{overflow:hidden}
+.post-body span{display:inline-block;transition:transform .3s var(--ui-ease)}
+.post:hover .post-body span{transform:translateX(-3px)}
+.tile b{transition:color .25s}
+.tile:hover b{color:var(--aegean)}
+.tile::after{content:"";display:block;height:2px;width:0;background:var(--sand);transition:width .35s var(--ui-ease-out);margin-top:10px}
+.tile:hover::after{width:42px}
+
+/* tables & faq */
+tbody tr{transition:background .2s}
+tbody tr:hover{background:#f6fbfd}
+.faq details{transition:border-color .25s,box-shadow .25s,transform .25s}
+.faq details:hover{border-color:#c3d7e1;box-shadow:0 12px 30px -24px #0e3a4c66}
+.faq details[open]{border-color:#bcd6e1;background:linear-gradient(180deg,#fbfeff,#fff)}
+.faq summary{transition:color .25s}
+.faq details[open] summary{color:var(--aegean)}
+.cta{position:relative;overflow:hidden;isolation:isolate}
+.cta::before{
+  content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(217,197,160,.26),transparent) 80% 20%/40% 60% no-repeat,
+             radial-gradient(closest-side,rgba(47,143,174,.35),transparent) 10% 90%/50% 60% no-repeat;
+}
+
+/* ---------- buttons: shared shell ---------- */
+.btn{
+  position:relative;overflow:hidden;isolation:isolate;border-radius:12px;
+  transition:transform .18s var(--ui-ease),box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease,letter-spacing .25s;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.38) 48%,transparent 65%);
+  transform:translateX(-130%);transition:transform .6s var(--ui-ease-out);
+}
+.btn:hover::after{transform:translateX(130%)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.99)}
+.btn--primary{box-shadow:0 10px 24px -14px #1b5e7bcc}
+.btn--ghost{background:#fff}
+.btn--ghost:hover{background:var(--aegean-soft)}
+.btn--quiet{padding-inline:10px}
+.btn--quiet::after{display:none}
+
+/* ============================================================
+   Per-page button identities
+   body[data-page] is set by site-ui.js (and in static HTML).
+   ============================================================ */
+
+/* خانه — pill, gradient, soft glow */
+body[data-page="home"] .btn--primary{
+  background:linear-gradient(135deg,#1b5e7b 0%,#2f8fae 100%);
+  border-radius:999px;padding-inline:24px;
+  box-shadow:0 12px 26px -14px #1b5e7bcc,inset 0 1px 0 rgba(255,255,255,.25);
+}
+body[data-page="home"] .btn--primary:hover{
+  background:linear-gradient(135deg,#174d65,#2a7f9c);
+  box-shadow:0 16px 34px -14px #1b5e7bcc,inset 0 1px 0 rgba(255,255,255,.3);
+}
+body[data-page="home"] .btn--sand{border-radius:999px;background:linear-gradient(135deg,#e6d3ae,#d9c5a0)}
+
+/* راهنمای زندگی — sand block with a solid edge */
+body[data-page="rahnama"] .btn{
+  border-radius:12px 12px 12px 3px;
+}
+body[data-page="rahnama"] .btn--primary{
+  background:linear-gradient(135deg,#e3d0ab,#d9c5a0);color:#3a2f18;
+  border:1px solid #cbb488;box-shadow:0 10px 22px -16px #8a6f3f;
+}
+body[data-page="rahnama"] .btn--primary:hover{background:#ceb587;color:#3a2f18}
+body[data-page="rahnama"] .btn--ghost{border-radius:12px 12px 12px 3px;border-color:#dcc9a5;color:#6b5426}
+body[data-page="rahnama"] .btn--ghost:hover{background:var(--sand-soft);border-color:#cbb488}
+
+/* مسیرهای اقامت — deep block with sand underline */
+body[data-page="routes"] .btn{border-radius:8px}
+body[data-page="routes"] .btn--primary{
+  background:linear-gradient(180deg,#12455a,#0e3a4c);
+  box-shadow:0 10px 22px -16px #0e3a4c,inset 0 -3px 0 var(--sand);
+}
+body[data-page="routes"] .btn--primary:hover{background:#0b2f3e;box-shadow:0 14px 26px -16px #0e3a4c,inset 0 -3px 0 #e6d3ae}
+body[data-page="routes"] .btn--sand{border-radius:8px;box-shadow:inset 0 -3px 0 #b79d6e}
+body[data-page="routes"] .btn--ghost{border-radius:8px;border-color:#c8dae2}
+
+/* شهرها — airy rounded, sky gradient */
+body[data-page="cities"] .btn{border-radius:16px}
+body[data-page="cities"] .btn--primary{
+  background:linear-gradient(135deg,#1b5e7b,#4aa8c8);color:#fff;
+  box-shadow:0 12px 26px -16px #4aa8c8;
+}
+body[data-page="cities"] .btn--primary:hover{background:linear-gradient(135deg,#174d65,#3d96b4)}
+body[data-page="cities"] .btn--ghost{border-radius:16px;background:#f7fcfe}
+body[data-page="cities"] .btn--ghost:hover{background:#eaf5fa;border-color:#9fc9dc}
+
+/* ابزارها — technical, dark, cyan glow */
+body[data-page="tools"] .btn{border-radius:10px}
+body[data-page="tools"] .btn--primary{
+  background:linear-gradient(135deg,#0b2f3e,#123444 55%,#1b5e7b);
+  border:1px solid #2f8fae;color:#eaf7fc;
+  box-shadow:0 10px 24px -16px #2f8fae,inset 0 1px 0 rgba(255,255,255,.12);
+}
+body[data-page="tools"] .btn--primary:hover{background:linear-gradient(135deg,#123444,#1b5e7b 60%,#2f8fae);box-shadow:0 14px 30px -16px #2f8fae}
+body[data-page="tools"] .btn--sand{border-radius:10px;background:#e9f4f8;color:#12455a;border:1px solid #b6d8e5}
+body[data-page="tools"] .btn--sand:hover{background:#d8ecf4}
+body[data-page="tools"] .btn--ghost{border-radius:10px;border-color:#b6d8e5}
+
+/* یونان — warm terracotta */
+body[data-page="greece"] .btn{border-radius:13px}
+body[data-page="greece"] .btn--primary{
+  background:linear-gradient(135deg,#8c4a2f,#c2703f);color:#fff8f1;
+  box-shadow:0 12px 26px -18px #8c4a2f;
+}
+body[data-page="greece"] .btn--primary:hover{background:linear-gradient(135deg,#7a3f28,#ad6234)}
+body[data-page="greece"] .btn--ghost{border-radius:13px;border-color:#e3c9b4;color:#8c4a2f}
+body[data-page="greece"] .btn--ghost:hover{background:#fbf3ec;border-color:#c2703f}
+
+/* مقالات — editorial, squared, sand rule */
+body[data-page="articles"] .btn{border-radius:4px;letter-spacing:.1px}
+body[data-page="articles"] .btn::after{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 68%)}
+body[data-page="articles"] .btn--primary,
+body[data-page="articles"] .cta .btn{
+  background:#0e3a4c;color:#fff;border-radius:4px;
+  box-shadow:inset 0 -3px 0 var(--sand),0 10px 22px -18px #0e3a4c;
+}
+body[data-page="articles"] .btn--primary:hover,
+body[data-page="articles"] .cta .btn:hover{background:#1b5e7b;color:#fff}
+body[data-page="articles"] .post:hover .post-body h3{color:var(--aegean)}
+body[data-page="articles"] .post-body h3{transition:color .25s}
+
+/* درباره، تماس، واژه‌نامه و صفحات اطلاعاتی — quiet outline with sand hover */
+body[data-page="info"] .btn{border-radius:12px}
+body[data-page="info"] .btn--primary{
+  background:#fff;color:var(--aegean-dark);border:1px solid #bfd3dd;
+  box-shadow:inset 0 -3px 0 var(--sand),0 8px 18px -16px #0e3a4c;
+}
+body[data-page="info"] .btn--primary:hover{background:var(--aegean-soft);border-color:var(--aegean);color:var(--aegean-dark)}
+body[data-page="info"] .btn--sand{background:var(--sand-soft);border:1px solid #e0cda9;color:#6b5426}
+
+/* مهلت‌ها، اضطراری، رویدادها و هشدارها — alert accents */
+body[data-page="urgent"] .btn{border-radius:10px}
+body[data-page="urgent"] .btn--primary{
+  background:linear-gradient(135deg,#8f2d24,#b42318);color:#fff;
+  box-shadow:0 10px 24px -16px #b42318;
+}
+body[data-page="urgent"] .btn--primary:hover{background:linear-gradient(135deg,#7d271f,#9c1d14)}
+body[data-page="urgent"] .btn--ghost{border-radius:10px;border-color:#e7c9c5;color:#9c2b21}
+body[data-page="urgent"] .btn--ghost:hover{background:#fdf1f0;border-color:#cf8d85}
+
+/* ---------- reading progress ---------- */
+.read-progress{z-index:130;height:3px;pointer-events:none}
+html.ui-js .read-progress{position:fixed;inset-block-start:0;inset-inline:0;background:transparent}
+.read-progress__fill{height:100%;width:0;background:linear-gradient(90deg,var(--sand),#2f8fae);transition:width .1s linear;box-shadow:0 0 10px rgba(47,143,174,.5)}
+
+/* ---------- back to top ---------- */
+.ui-top{
+  position:fixed;inset-block-end:22px;inset-inline-end:18px;z-index:120;
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  background:rgba(14,58,76,.92);color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 14px 30px -14px #0e3a4c;
+  opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;
+  transition:opacity .3s var(--ui-ease),transform .3s var(--ui-ease),background .25s;
+  font-size:18px;line-height:1;
+}
+.ui-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.ui-top:hover{background:var(--aegean);transform:translateY(-2px)}
+.ui-top:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+
+/* ---------- misc polish ---------- */
+.chips button,.seg__btn{transition:background .25s,color .25s,border-color .25s,transform .15s}
+.chips button:active,.seg__btn:active{transform:scale(.97)}
+.nav__list a,nav.main a{transition:background .25s,color .25s,transform .2s}
+.nav__list a:hover,nav.main a:hover{transform:translateY(-1px)}
+footer.site{position:relative;overflow:hidden}
+footer.site::before{
+  content:"";position:absolute;inset-block-start:0;inset-inline:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--sand),transparent);
+  opacity:.5;
+}
+.sr-only{position:absolute}
