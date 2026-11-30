@@ -16,16 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Probe origin
+        run: |
+          echo "probe:" | tee /tmp/mirror.log
+          curl -sS -o /dev/null -w 'root-http=%{http_code}\n' https://greece-iran.ir/ | tee -a /tmp/mirror.log
+          curl -sS -o /dev/null -w 'sitemap-http=%{http_code}\n' https://greece-iran.ir/sitemap.xml | tee -a /tmp/mirror.log
+
       - name: Mirror live site into public/
         run: |
-          python3 - <<'PY'
+          python3 - 2>&1 <<'PY' | tee -a /tmp/mirror.log
           import os, re, urllib.parse, urllib.request
 
           BASE = "https://greece-iran.ir"
           OUT = "public"
 
           def get(p):
-              req = urllib.request.Request(BASE + p, headers={"User-Agent": "Mozilla/5.0 site-mirror"})
+              req = urllib.request.Request(BASE + p, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"})
               with urllib.request.urlopen(req, timeout=60) as r:
                   return r.read(), r.headers.get("content-type", "")
 
@@ -55,10 +61,12 @@ jobs:
               seed += [u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", sm.decode("utf-8", "replace")) if u.strip().startswith(BASE)]
               seed = [s[len(BASE):] or "/" for s in seed]
           except Exception as e:
-              print("sitemap failed:", e)
+              print("sitemap failed:", repr(e))
 
           queue = list(dict.fromkeys(seed))
           seen = set()
+          ok = 0
+          skipped = 0
           while queue:
               p = queue.pop()
               if p in seen or p.startswith(("http", "/api/")):
@@ -67,9 +75,11 @@ jobs:
               try:
                   data, ctype = get(p)
               except Exception as e:
-                  print("skip", p, e)
+                  skipped += 1
+                  print("skip", p, repr(e))
                   continue
               save(p, data)
+              ok += 1
               text = None
               if "html" in ctype or p == "/" or p.endswith("/") or p.endswith(".html"):
                   text = data.decode("utf-8", "replace")
@@ -92,15 +102,15 @@ jobs:
                   if np not in seen:
                       queue.append(np)
 
-          print("files mirrored:", len(seen))
+          print("saved:", ok, "skipped:", skipped)
           PY
 
       - name: Commit mirror
         run: |
-          set -e
+          cp /tmp/mirror.log mirror-log.txt
           git config user.name "greece-mirror-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A public
+          git add -A public mirror-log.txt
           if git diff --cached --quiet; then
             echo "no changes"
             exit 0
