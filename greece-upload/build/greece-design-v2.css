@@ -1,0 +1,599 @@
+/* ==========================================================================
+   یونان‌نشین — لایهٔ دیزاین v2 (Design tokens + بازآرایی مؤلفه‌ها)
+   فقط CSS؛ روی بیلد فعلی سوار می‌شود و به سورس React دست نمی‌زند.
+   ترتیب بارگذاری: بعد از /build/index-*.css و /build/site-ui.css
+   ========================================================================== */
+
+/* ---------- ۱) توکن‌ها ---------- */
+:root{
+  /* رنگ برند */
+  --aegean:#10586e;
+  --aegean-dark:#0a3543;
+  --aegean-soft:#e8f2f6;
+  --sand:#e5cb93;
+  --sand-dark:#d4b579;
+  --ink:#0c1a22;
+  --muted:#516b79;
+  --line:#dbe6ea;
+  --surface:#f6fafb;
+  --white:#fff;
+
+  /* تایپوگرافی */
+  --fs-body:1rem;
+  --fs-small:.86rem;
+  --fs-h1:clamp(2rem,4.2vw,3.1rem);
+  --fs-h2:clamp(1.45rem,2.3vw,2rem);
+  --fs-h3:1.15rem;
+  --lh-body:1.85;
+  --lh-head:1.4;
+
+  /* فاصله و شکل */
+  --space-section:clamp(48px,6vw,80px);
+  --radius-sm:12px;
+  --radius:16px;
+  --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(12,26,34,.05);
+  --shadow-md:0 10px 30px -22px rgba(12,26,34,.35);
+  --shadow-lg:0 26px 60px -38px rgba(12,26,34,.45);
+  --ring:0 0 0 3px rgba(47,143,174,.35);
+}
+
+html[data-theme="dark"]{
+  --aegean:#4aa8c8;
+  --aegean-dark:#0b2f3e;
+  --aegean-soft:#12303c;
+  --sand:#e5cb93;
+  --ink:#e8f1f5;
+  --muted:#a9c4d0;
+  --line:#1e3a46;
+  --surface:#0b1c24;
+  --white:#0f2732;
+}
+
+/* ---------- ۲) پایه ---------- */
+html{-webkit-text-size-adjust:100%}
+body{
+  font-size:var(--fs-body);
+  line-height:var(--lh-body);
+  color:var(--ink);
+  letter-spacing:-.002em;
+  text-rendering:optimizeLegibility;
+}
+p{margin-block:0 1em}
+:where(a){text-underline-offset:3px;text-decoration-thickness:1px}
+:where(a:hover){text-decoration-thickness:2px}
+:where(h1,h2,h3,h4){line-height:var(--lh-head);text-wrap:balance;letter-spacing:-.01em}
+:where(h1){font-size:var(--fs-h1);font-weight:800}
+:where(h2){font-size:var(--fs-h2);font-weight:800}
+:where(h3){font-size:var(--fs-h3);font-weight:700}
+:where(small,.text-sm){font-size:var(--fs-small)}
+.container{width:min(100% - 32px,1160px);margin-inline:auto}
+
+/* فوکوس قابل‌دیدن برای کیبورد (WCAG 2.2 - Focus Appearance) */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--aegean);
+  outline-offset:2px;
+  border-radius:10px;
+  box-shadow:var(--ring);
+}
+
+/* ---------- ۳) هدر ---------- */
+header.site,.header{
+  background:color-mix(in srgb,var(--white) 88%,transparent);
+  border-block-end:1px solid var(--line);
+  backdrop-filter:saturate(140%) blur(14px);
+}
+.header__inner{min-height:68px;gap:18px}
+.header nav a{font-size:.92rem;font-weight:600;color:var(--muted);padding-block:6px;position:relative}
+.header nav a:hover{color:var(--aegean)}
+.header nav a[aria-current="page"],.header nav a.is-active{color:var(--aegean);font-weight:800}
+.header nav a[aria-current="page"]::after,.header nav a.is-active::after{
+  content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;border-radius:2px;background:var(--aegean)
+}
+.brand__name{font-weight:800;letter-spacing:-.02em}
+.brand__tag{font-size:.72rem;color:var(--muted)}
+
+/* نوار سریع (chips) */
+.chips{gap:8px;scroll-snap-type:x proximity;scrollbar-width:none;padding-block:8px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  border-radius:999px;border:1px solid var(--line);background:var(--white);
+  padding:8px 14px;font-size:.84rem;font-weight:600;color:var(--ink);
+  scroll-snap-align:start;transition:background .18s,border-color .18s,color .18s
+}
+.chips button:hover{border-color:var(--aegean);color:var(--aegean);background:var(--aegean-soft)}
+.chips button.is-active{background:var(--aegean);border-color:var(--aegean);color:#fff}
+
+/* ---------- ۴) هیرو ---------- */
+.hero{
+  margin-block-start:20px;
+  border-radius:var(--radius-lg);
+  padding:clamp(24px,3.4vw,52px);
+  background:
+    radial-gradient(120% 120% at 88% 0%,rgba(74,168,200,.28),transparent 55%),
+    radial-gradient(90% 90% at 8% 20%,rgba(229,203,147,.18),transparent 60%),
+    linear-gradient(160deg,#0f4c60 0%,#0a3543 62%,#082a36 100%);
+  box-shadow:var(--shadow-lg);
+}
+.hero::before{opacity:.5}
+.hero__inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px,3vw,44px);align-items:start}
+.hero h1{color:#fff;font-size:var(--fs-h1);line-height:1.32;margin-block:10px 14px;max-width:20ch}
+.hero__lead{color:#d9e9f0;font-size:1.02rem;line-height:1.9;max-width:52ch;margin-block-end:22px}
+.hero__eyebrow{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  color:#f2f8fa;font-weight:700;padding:6px 12px;border-radius:999px;font-size:.8rem
+}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero__note{color:#b9d3de;font-size:.84rem;margin-block:14px 0}
+.hero .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-block-start:26px}
+.hero .stat{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:12px 14px;backdrop-filter:blur(4px)
+}
+.hero .stat b{color:#fff;font-size:1.45rem;line-height:1.2;font-weight:800}
+.hero .stat span{color:#dcecf3;font-size:.78rem}
+.hero__panel{
+  background:rgba(6,32,42,.55);border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;padding:20px 22px;box-shadow:none;
+  align-self:stretch;display:flex;flex-direction:column;justify-content:center
+}
+.hero__panel h2{color:#fff;font-size:1.05rem;font-weight:800;margin-block-end:12px}
+.hero__list{margin:0;padding:0;list-style:none}
+.hero__list li{
+  color:#d5e6ee;font-size:.9rem;line-height:1.75;padding-block:9px;
+  border-block-start:1px solid rgba(255,255,255,.12)
+}
+.hero__list li:first-child{border-block-start:0;padding-block-start:0}
+.hero__list strong{color:#fff}
+
+/* ---------- ۵) بخش‌ها ---------- */
+.section{padding-block:var(--space-section)}
+.section--alt{background:var(--surface)}
+.section__head{max-width:760px;margin-block-end:clamp(24px,3vw,36px)}
+.section__head h2{margin-block:8px 10px}
+.section__head p{color:var(--muted);font-size:.98rem;max-width:62ch}
+.eyebrow{
+  background:var(--aegean-soft);color:var(--aegean);
+  border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:800;letter-spacing:.01em
+}
+
+/* ---------- ۶) دکمه‌ها ---------- */
+.btn{
+  min-height:46px;border-radius:var(--radius-sm);padding-inline:20px;font-size:.94rem;font-weight:800;
+  transition:transform .15s,box-shadow .2s,background .2s,color .2s,border-color .2s
+}
+.btn--primary{background:var(--aegean);box-shadow:0 8px 20px -12px rgba(16,88,110,.65)}
+.btn--primary:hover{background:var(--aegean-dark)}
+.btn--sand{background:var(--sand);color:#3a2f18;box-shadow:0 8px 22px -14px rgba(58,47,24,.55)}
+.btn--sand:hover{background:var(--sand-dark);color:#3a2f18}
+.btn--ghost{background:var(--white);border-color:var(--line);color:var(--aegean-dark)}
+.btn--ghost:hover{border-color:var(--aegean);color:var(--aegean);background:var(--aegean-soft)}
+.btn--sm{min-height:40px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;transform:none;cursor:not-allowed}
+
+/* ---------- ۷) کارت‌ها ---------- */
+.card,.post,.tile,.post-card,.tool,.case,.city,.event{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s var(--ui-ease-out,ease),box-shadow .2s,border-color .2s
+}
+.card:hover,.post:hover,.tile:hover,.post-card:hover,.tool:hover,.case:hover{
+  transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#c9dbe2
+}
+.card__media,.feature-post img{border-radius:calc(var(--radius) - 4px);aspect-ratio:16/9;object-fit:cover;width:100%}
+.card h3,.post h3,.tile h3{margin-block:10px 6px;font-weight:800}
+.card p,.post p{color:var(--muted);font-size:.94rem;line-height:1.8}
+.card__icon{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--aegean-soft);color:var(--aegean);border:1px solid #d3e5ec
+}
+.card__link{font-weight:800;color:var(--aegean)}
+
+/* ---------- ۸) فرم‌ها ---------- */
+.field label,.form label{font-weight:700;font-size:.9rem;margin-block-end:6px;display:block}
+input[type="text"],input[type="email"],input[type="tel"],input[type="number"],input[type="search"],select,textarea{
+  min-height:46px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--white);padding:10px 14px;font:inherit;font-size:.95rem;color:var(--ink);
+  width:100%;transition:border-color .18s,box-shadow .18s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--aegean);box-shadow:var(--ring);outline:none}
+.form__note,.form__ok{font-size:.86rem;color:var(--muted)}
+
+/* ---------- ۹) مقاله و متن ---------- */
+.prose{font-size:1.02rem;line-height:1.95;color:#1b2b34}
+.prose h2{margin-block:1.6em .6em}
+.prose h3{margin-block:1.4em .5em}
+.prose p{margin-block:0 1.1em}
+.prose ul,.prose ol{padding-inline-start:1.4em;margin-block:0 1.2em}
+.prose li{margin-block-end:.45em}
+.prose blockquote{
+  border-inline-start:3px solid var(--aegean);background:var(--aegean-soft);
+  padding:14px 18px;border-radius:12px;color:#123444
+}
+.prose table{border-collapse:separate;border-spacing:0;width:100%;font-size:.94rem;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.prose th{background:var(--aegean-soft);color:var(--aegean-dark);font-weight:800;text-align:start}
+.prose th,.prose td{padding:10px 14px;border-block-end:1px solid var(--line)}
+.prose tr:last-child td{border-block-end:0}
+.callout{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.callout--warn{border-color:#efd9a8;background:#fdf7e8}
+.callout--danger{border-color:#f3cfcc;background:#fdf1f0}
+.callout--source{border-color:#cfe4ec;background:var(--aegean-soft)}
+
+/* ---------- ۱۱) بنر کوکی: جمع‌وجور و غیرمزاحم ---------- */
+/* بنر رضایت (کلاس‌های Tailwind روی div ثابت در body) */
+.cookie,.consent,div.fixed.bottom-3.z-50{
+  inset-inline:auto;inset-inline-start:16px;inset-block-end:16px;
+  margin:0;max-width:360px;border-radius:16px;border:1px solid var(--line);
+  background:var(--white);box-shadow:var(--shadow-lg);padding:14px 16px;font-size:.84rem;line-height:1.75
+}
+.cookie__actions,div.fixed.bottom-3.z-50 > div:last-child{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:10px;justify-content:flex-start}
+
+/* ---------- ۱۲) موبایل ---------- */
+@media (max-width:900px){
+  .hero__inner{grid-template-columns:1fr}
+  .hero__panel{order:3}
+  .hero .stats{grid-template-columns:repeat(2,1fr)}
+  .hero h1{max-width:none}
+}
+@media (max-width:640px){
+  :root{--fs-h1:1.72rem;--fs-h2:1.32rem;--space-section:40px}
+  .container{width:calc(100% - 24px)}
+  .hero{margin-block-start:12px;border-radius:18px;padding:22px 18px}
+  .hero__lead{font-size:.95rem}
+  .hero__actions{flex-direction:column;align-items:stretch}
+  .hero__actions .btn{width:100%}
+  .btn{min-height:48px}
+  .section__head p{font-size:.92rem}
+  .cookie,.consent,div.fixed.bottom-3.z-50{inset-inline:12px;max-width:none}
+  .prose{font-size:.98rem}
+}
+
+/* ---------- ۱۳) کاهش حرکت ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ==========================================================================
+   ۱۴) صفحه‌های داخلی: سرصفحه، breadcrumb، برچسب
+   ========================================================================== */
+.page-head{
+  background:linear-gradient(180deg,var(--aegean-soft),var(--white) 85%);
+  border-block-end:1px solid var(--line);
+  padding-block:clamp(24px,3.2vw,40px) clamp(26px,3.4vw,44px);
+}
+.page-head h1{font-size:clamp(1.9rem,2.8vw,2.4rem);margin-block:6px 10px;line-height:1.45}
+.page-head p{color:var(--muted);font-size:.98rem;line-height:1.9}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);margin-block-end:6px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--aegean);text-decoration:underline}
+.breadcrumb span[aria-current],.breadcrumb > span:last-child{color:var(--ink);font-weight:600}
+.meta-bar{gap:8px 12px;font-size:.8rem;color:var(--muted);margin-block:10px 0}
+.tag{border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:700;border:1px solid var(--line);background:var(--white);color:var(--muted)}
+.tag--brand{background:var(--aegean-soft);color:var(--aegean-dark);border-color:transparent}
+
+/* ==========================================================================
+   ۱۵) چیدمان محتوا + فهرست چسبان
+   ========================================================================== */
+.layout{gap:clamp(24px,3vw,44px);padding-block:clamp(28px,3.6vw,46px);grid-template-columns:minmax(0,1fr) 300px}
+.layout__aside{position:sticky;inset-block-start:calc(var(--header-h,72px) + 16px);gap:14px}
+.toc{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow-sm);font-size:.88rem
+}
+.toc h2{font-size:.92rem;margin-block:0 10px;color:var(--aegean-dark)}
+.toc ol{padding-inline-start:1.15em;margin:0}
+.toc li{margin-block:6px}
+.toc a{color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--aegean);text-decoration:underline}
+.content-canvas{border-radius:20px;border-color:var(--line);box-shadow:var(--shadow-sm)}
+
+/* مراحل و فهرست مدارک */
+.steps>li{padding-block-end:18px;padding-inline-start:44px}
+.steps>li:before{
+  background:var(--aegean);box-shadow:0 0 0 4px color-mix(in srgb,var(--aegean) 16%,transparent);
+  block-size:30px;inline-size:30px;font-size:.85rem
+}
+.steps>li:after{inset-inline-start:14px;inset-block:36px 4px;background:var(--line)}
+.steps strong{font-weight:800;color:var(--ink);margin-block-end:2px}
+.docs li{
+  background:var(--white);border-color:var(--line);border-radius:12px;padding:11px 14px;
+  box-shadow:var(--shadow-sm);transition:border-color .18s,box-shadow .18s
+}
+.docs li:hover{border-color:#bcd4de;box-shadow:var(--shadow-md)}
+.divider{margin-block:30px}
+
+/* ==========================================================================
+   ۱۶) صفحهٔ مقاله
+   ========================================================================== */
+.page-hero{
+  border-radius:var(--radius-lg);
+  padding:clamp(26px,3.6vw,44px) clamp(20px,3vw,40px);
+  margin-block:16px 26px;
+  background:
+    radial-gradient(900px 360px at 88% -10%,rgba(229,203,147,.28),transparent 60%),
+    linear-gradient(150deg,#10586e 0%,#0a3543 70%,#082a36 100%);
+  box-shadow:var(--shadow-lg)
+}
+.page-hero h1{font-size:var(--fs-h1);line-height:1.34;margin-block:0 12px;letter-spacing:-.015em}
+.page-hero .lead,.page-hero p{color:#dbeaf1;font-size:1.02rem;line-height:1.95}
+.page-hero .eyebrow{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#f4fafc}
+.page-hero .updated,.page-hero .hero-note{color:#b7d2de;font-size:.82rem}
+
+.art-layout{gap:clamp(24px,3vw,40px);grid-template-columns:minmax(0,1fr) 320px}
+.art-main{min-width:0}
+.art-side{top:88px;gap:14px}
+.art-side .card{box-shadow:var(--shadow-sm);border-radius:var(--radius)}
+.art-byline{
+  border-radius:12px;border-color:var(--line);background:var(--surface);
+  padding:12px 16px;font-size:.84rem;margin-block-start:14px
+}
+.art-hero img,.fig img{border-radius:var(--radius)}
+.art-hero figcaption,.fig figcaption{color:var(--muted);font-size:.82rem}
+.art-intro{font-size:1.04rem;line-height:2;color:#22323c}
+.art-key,.toc-box{
+  border-radius:var(--radius);border-color:#cfe3ec;background:#f5fbfd;
+  padding:18px 20px
+}
+.toc-box h2,.art-key-t{font-size:.92rem;color:var(--aegean);margin-block-end:8px}
+.art-key ul,.toc-box ol{font-size:.95rem;line-height:1.95}
+.qa{
+  background:var(--surface);border:1px solid var(--line);
+  border-inline-start:4px solid var(--aegean);border-radius:14px;padding:16px 18px;margin-block:20px
+}
+.qa b{color:var(--aegean-dark)}
+.qa p{font-size:.97rem;line-height:1.9;color:#2a3a44}
+.author-box{
+  border-radius:var(--radius);border-color:var(--line);
+  background:linear-gradient(180deg,var(--surface),var(--white));padding:20px
+}
+.author-box h2{font-size:1rem;color:var(--aegean-dark)}
+.author-box p,.author-box li{font-size:.92rem;line-height:1.95;color:var(--muted)}
+.art-tags span{background:var(--aegean-soft);color:var(--aegean-dark);font-size:.78rem;padding:5px 12px}
+table.cmp{
+  border:1px solid var(--line);border-radius:14px;overflow-x:auto;
+  border-collapse:separate;border-spacing:0;font-size:.92rem
+}
+table.cmp th,table.cmp td{border-color:var(--line);padding:10px 12px}
+table.cmp thead th{background:var(--aegean-soft);color:var(--aegean-dark)}
+table.cmp tbody tr:nth-child(even){background:var(--surface)}
+.newsletter-mini{border-radius:var(--radius);border-color:var(--line);background:var(--surface);padding:18px}
+.newsletter-mini h2{font-size:1rem;color:var(--aegean-dark)}
+.art-related,.rel-grid{gap:16px}
+.rel-card,.art-related .card{border-radius:var(--radius);border:1px solid var(--line);background:var(--white);box-shadow:var(--shadow-sm);padding:16px}
+.rel-card:hover{box-shadow:var(--shadow-md);border-color:#c9dbe2}
+.read-bar span{background:linear-gradient(90deg,var(--aegean),#7fbcd5)}
+
+/* ==========================================================================
+   ۱۷) فرم‌ها و صفحهٔ تماس (و فرم‌های داخل SPA)
+   ========================================================================== */
+.contact-grid{gap:22px}
+.contact-card,.lead-form{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow-sm)
+}
+.contact-card h2,.lead-form h2{font-size:1rem;color:var(--aegean-dark);margin-block-end:10px}
+.contact-card p,.contact-card li{font-size:.92rem;line-height:1.95}
+.lead-form{gap:16px;margin-block-start:20px}
+.lead-form .row{gap:16px}
+.lead-form label{font-size:.9rem;font-weight:700;color:var(--ink);margin-block-end:6px}
+.lead-form .req{color:#b3261e}
+.lead-form input,.lead-form select,.lead-form textarea{
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--white);
+  padding:11px 14px;font-size:.95rem;min-height:46px;transition:border-color .18s,box-shadow .18s
+}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus{
+  outline:none;border-color:var(--aegean);box-shadow:var(--ring)
+}
+.lead-form textarea{min-height:130px}
+.lead-form .consent{font-size:.86rem;color:var(--muted);gap:10px;line-height:1.75}
+.lead-form button,.newsletter-mini button{
+  border:0;border-radius:var(--radius-sm);min-height:48px;padding:12px 24px;
+  font:inherit;font-weight:800;font-size:.95rem;background:var(--aegean);color:#fff;
+  cursor:pointer;transition:background .18s,transform .12s
+}
+.lead-form button:hover,.newsletter-mini button:hover{background:var(--aegean-dark)}
+.lead-status{border-radius:12px;font-size:.92rem;line-height:1.85;padding:14px 16px}
+.newsletter-mini input{border-radius:var(--radius-sm);border:1px solid var(--line);min-height:46px}
+
+/* ==========================================================================
+   ۱۹) دارک‌مود صفحه‌های داخلی
+   ========================================================================== */
+[data-theme="dark"] .page-head{background:linear-gradient(180deg,#0d2a35,var(--white) 90%);border-color:var(--line)}
+[data-theme="dark"] .page-head p,[data-theme="dark"] .breadcrumb,[data-theme="dark"] .meta-bar{color:var(--muted)}
+[data-theme="dark"] .art-intro,[data-theme="dark"] .qa p,[data-theme="dark"] .prose{color:#c9dce4}
+[data-theme="dark"] .art-key-t,[data-theme="dark"] .toc-box h2,[data-theme="dark"] .qa b,[data-theme="dark"] .contact-card h2{color:var(--aegean)}
+[data-theme="dark"] .lead-form input,[data-theme="dark"] .lead-form select,[data-theme="dark"] .lead-form textarea,
+[data-theme="dark"] .newsletter-mini input{background:#0b1c24;border-color:var(--line);color:var(--ink)}
+
+/* ==========================================================================
+   ۲۰) موبایل صفحه‌های داخلی
+   ========================================================================== */
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .layout__aside{position:static;order:-1;grid-template-columns:1fr 1fr}
+  .art-layout{grid-template-columns:1fr}
+  .art-side{position:static;order:-1;grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .layout__aside,.art-side{grid-template-columns:1fr}
+  .page-hero{padding:24px 18px;border-radius:18px}
+  .page-hero h1{font-size:1.6rem}
+  .page-head{padding-block:22px 26px}
+  .lead-form .row{grid-template-columns:1fr}
+  .contact-card,.lead-form{padding:16px}
+  .toc-box,.art-key{padding:14px 16px}
+}
+
+/* ==========================================================================
+   ۲۱) اصلاحات سلسله‌مراتب و کنتراست صفحه‌های داخلی
+   ========================================================================== */
+.prose h2,.art-main h2{font-size:clamp(1.35rem,2vw,1.75rem);margin-block:1.5em .55em}
+.prose h3,.art-main h3{font-size:clamp(1.08rem,1.4vw,1.25rem)}
+.toc-box li,.toc-box a{color:#33454f}
+.toc-box a:hover{color:var(--aegean)}
+[data-theme="dark"] .toc-box li,[data-theme="dark"] .toc-box a{color:#c9dce4}
+@media (max-width:720px){
+  .page-head h1{font-size:1.55rem}
+  .prose h2,.art-main h2{font-size:1.3rem}
+}
+
+/* ==========================================================================
+   ۲۲) فوتر واقعی صفحه‌ها (footer با کلاس‌های Tailwind) + byline مقاله
+   ========================================================================== */
+footer.bg-slate-950,body > footer{
+  border-block-start:1px solid #123444;
+  background-color:#082a36;
+  background-image:linear-gradient(180deg,#0a3543 0%,#082a36 100%);
+  color:#cfe3ec;
+  margin-block-start:clamp(32px,4vw,56px)
+}
+footer.bg-slate-950 > div{padding-block:clamp(32px,4.2vw,52px)}
+footer.bg-slate-950 .grid{gap:clamp(22px,3vw,36px)}
+footer.bg-slate-950 h2{font-size:.95rem;letter-spacing:0;color:#fff;margin-block-end:12px}
+footer.bg-slate-950 a{color:#cfe3ec;font-size:.87rem;line-height:1.9;text-decoration:none}
+footer.bg-slate-950 a:hover{color:#fff;text-decoration:underline}
+footer.bg-slate-950 p{max-width:38ch;font-size:.86rem;line-height:1.95;color:#b7d2de}
+footer.bg-slate-950 img{border-radius:12px}
+footer.bg-slate-950 ul{gap:6px}
+footer.bg-slate-950 .border-t{border-color:#16414f}
+
+.hero-byline{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start;text-align:start;font-size:.82rem;color:#cfe3ec}
+.hero-byline .dot{opacity:.45}
+.hero-byline b{color:#fff}
+@media (max-width:640px){
+  .hero-byline{flex-direction:column;align-items:flex-start;gap:4px;font-size:.8rem}
+  .hero-byline .dot{display:none}
+  .art-side{order:2}
+}
+
+/* ==========================================================================
+   ۲۳) تنظیم نهایی فوتر و byline
+   ========================================================================== */
+@media (min-width:1024px){
+  footer.bg-slate-950 .grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr)}
+}
+.hero-byline > *{text-align:start}
+.hero-byline > span,.hero-byline > div,.hero-byline > time{display:inline-block}
+
+/* ==========================================================================
+   ۲۴) حذف جداساز تکراری breadcrumb (صفحه‌های هاب یک «/» اضافه دارند)
+   ========================================================================== */
+.breadcrumb > span + span{display:none}
+
+/* ==========================================================================
+   ۲۵) ریزتنظیم متای سرصفحه در موبایل
+   ========================================================================== */
+@media (max-width:640px){
+  .meta-bar{gap:6px 8px;font-size:.8rem}
+  .meta-bar .tag{font-size:.78rem;padding:3px 10px}
+  .page-head{padding-block:1.4rem 1.1rem}
+}
+
+/* ==========================================================================
+   ۲۶) دارک‌مود منسجم: پوشش عناصر Tailwind/سایت که با توکن‌های ما عوض نمی‌شدند
+   ========================================================================== */
+html[data-theme="dark"] body{background:#081c25;color:#c9dce4}
+html[data-theme="dark"] .page-head{color:var(--ink)}
+html[data-theme="dark"] .page-head h1{color:#f2f8fb}
+html[data-theme="dark"] .content-canvas{background:var(--white);color:#c9dce4;border-color:var(--line)}
+html[data-theme="dark"] :is(.toc,.docs,.steps,.toc-box,.art-key,.qa) :is(a,h2,h3,b,strong){color:#e3eef4}
+html[data-theme="dark"] .toc a:hover{color:var(--aegean)}
+html[data-theme="dark"] .prose{color:#c9dce4}
+html[data-theme="dark"] .prose :is(h1,h2,h3,h4){color:#eaf4f8}
+html[data-theme="dark"] .prose th{background:#12303c;color:#eaf4f8}
+html[data-theme="dark"] .prose td,html[data-theme="dark"] .prose th{border-color:var(--line)}
+html[data-theme="dark"] .prose table{border-color:var(--line)}
+html[data-theme="dark"] .prose blockquote{background:#0f2732;border-color:var(--aegean);color:#cfe3ec}
+html[data-theme="dark"] .callout--warn{background:#2b2415;border-color:#4b3f22;color:#f2e3bb}
+html[data-theme="dark"] .callout--danger{background:#2d1a1a;border-color:#4d2a2a;color:#f3cccc}
+html[data-theme="dark"] .callout--source{background:#102c38;border-color:#1e4a5a;color:#cfe3ec}
+html[data-theme="dark"] .steps li::before{color:#081c25}
+
+/* ==========================================================================
+   ۲۷) دارک‌مود: رنگ‌های ثابتِ محتوا و مؤلفه‌های فرم/تب
+   ========================================================================== */
+html[data-theme="dark"] .content-canvas :is(p,li,strong,b,em,small,span,td,th,time,dt,dd,figcaption){color:inherit}
+html[data-theme="dark"] .callout__title{color:#eaf4f8}
+html[data-theme="dark"] :is(h1,h2,h3,h4){color:var(--ink)}
+html[data-theme="dark"] .page-hero :is(h1,h2,h3),html[data-theme="dark"] .page-hero p,html[data-theme="dark"] .page-hero .hero-byline{color:#fff}
+html[data-theme="dark"] .page-hero p,html[data-theme="dark"] .page-hero .hero-byline{color:#d8eaf1}
+html[data-theme="dark"] .tag{background:var(--white);border-color:var(--line);color:#cfe3ec}
+html[data-theme="dark"] .tag--brand{background:#164a5c;border-color:#1f5d72;color:#dff1f7}
+html[data-theme="dark"] .seg{background:var(--white);border-color:var(--line)}
+html[data-theme="dark"] .seg__btn{color:#cfe3ec}
+html[data-theme="dark"] .seg__btn.is-active{background:var(--aegean);color:#06222b}
+html[data-theme="dark"] :is(.ha-all,.link-more){color:#7cc6de}
+
+/* ==========================================================================
+   ۲۸) دارک‌مود: کنترل‌های فرم، دکمه‌ها و دکمهٔ کپی
+   ========================================================================== */
+html[data-theme="dark"] label{color:#c9dce4}
+html[data-theme="dark"] .content-canvas a:not(.btn){color:#7cc6de}
+html[data-theme="dark"] .copy{background:var(--white);border-color:var(--line);color:#cfe3ec}
+html[data-theme="dark"] .copy:hover{background:#12303c;color:#fff}
+html[data-theme="dark"] .btn--primary{background:#2f93b5;border-color:#2f93b5;color:#04181f}
+html[data-theme="dark"] .btn--primary:hover{background:#4aa8c8;border-color:#4aa8c8;color:#04181f}
+html[data-theme="dark"] .btn--ghost{background:#12303c;border-color:#2a5566;color:#dff0f7}
+html[data-theme="dark"] .btn--ghost:hover{background:#17404f;color:#fff}
+html[data-theme="dark"] .btn--danger,html[data-theme="dark"] .btn--ghost.btn--sm{color:#e8c9c6}
+
+/* ==========================================================================
+   ۲۹) دارک‌مود: دکمه‌های لینکی، چیپ فیلتر فعال و یادداشت داده
+   ========================================================================== */
+html[data-theme="dark"] a.btn--primary{background:#2f93b5;border-color:#2f93b5;color:#04181f}
+html[data-theme="dark"] a.btn--primary:hover{background:#4aa8c8;border-color:#4aa8c8}
+html[data-theme="dark"] a.btn--ghost{background:#12303c;border-color:#2a5566;color:#dff0f7}
+html[data-theme="dark"] a.btn--ghost:hover{background:#17404f;color:#fff}
+html[data-theme="dark"] .chips .is-active{background:#17657f;border-color:#17657f;color:#eaf7fb}
+html[data-theme="dark"] .data-note{background:#241f14;border-color:#4a3f22;color:#f0e2bd}
+html[data-theme="dark"] .data-note a{color:#8fd0e6}
+
+/* ==========================================================================
+   ۳۰) دارک‌مود: متن prose/article و متن‌های کم‌کنتراست فوتر
+   ========================================================================== */
+html[data-theme="dark"] .prose li::marker{color:#7cc6de}
+footer.bg-slate-950 :is(.text-slate-400,.text-slate-500){color:#a8c6d4}
+footer.bg-slate-950 .text-slate-600{color:#7fa0af}
+
+/* ==========================================================================
+   ۳۱) دارک‌مود: رنگ صریح متن‌های prose (سایت روی ul/li رنگ ثابت دارد)
+   ========================================================================== */
+html[data-theme="dark"] .prose :is(ul,ol),
+html[data-theme="dark"] .prose :is(p,li,strong,b,em,small,span,td,dt,dd,figcaption),
+html[data-theme="dark"] .content-canvas :is(ul,ol){color:#c9dce4}
+html[data-theme="dark"] legend{color:#c9dce4}
+
+/* ==========================================================================
+   ۳۲) دارک‌مود: آیتم‌های چک‌لیست
+   ========================================================================== */
+html[data-theme="dark"] ul.check > li{background:var(--white);border-color:var(--line);color:#c9dce4}
+html[data-theme="dark"] ul.check > li :is(b,strong,span,label){color:#eaf4f8}
+html[data-theme="dark"] ul.check > li :is(small,.hint){color:#a9c4d0}
+
+/* ==========================================================================
+   ۳۳) دارک‌مود: جدا شدن کارت‌ها از بوم محتوا
+   ========================================================================== */
+html[data-theme="dark"] :is(.toc,.docs li,.steps li,.contact-card,.lead-form,.rel-card,.newsletter-mini,.toc-box,.art-key,.qa,.art-side .card,.copy,ul.check > li){
+  background:#123240;border-color:var(--line);color:#c9dce4
+}
+html[data-theme="dark"] .callout{background:#123240;border-color:var(--line);color:#c9dce4}
+html[data-theme="dark"] .content-canvas .docs li:hover{background:#164050}
+
+/* ==========================================================================
+   ۳۴) دارک‌مود: eyebrow، FAQ و لینک‌های کارت تماس
+   ========================================================================== */
+html[data-theme="dark"] .eyebrow{color:#e5cb93}
+html[data-theme="dark"] summary{color:#eaf4f8}
+html[data-theme="dark"] details[open] summary{color:#eaf4f8}
+html[data-theme="dark"] .contact-card a{color:#7cc6de}
+html[data-theme="dark"] .contact-card a:hover{color:#a7dcee}
+
+/* ==========================================================================
+   ۳۵) دارک‌مود: دکمهٔ فرم‌ها (برند روشن + متن تیره)
+   ========================================================================== */
+html[data-theme="dark"] :is(.lead-form button,.newsletter-mini button,.contact-card button,form button[type="submit"]){
+  background:var(--aegean);color:#04181f;border-color:transparent
+}
+html[data-theme="dark"] :is(.lead-form button,.newsletter-mini button,.contact-card button,form button[type="submit"]):hover{background:#6dbdd7;color:#04181f}
